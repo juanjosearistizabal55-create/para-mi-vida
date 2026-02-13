@@ -1,0 +1,299 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --amor: #ff4d6d; --fondo: #fff0f3; --texto: #590d22; }
+        
+        * { box-sizing: border-box; }
+
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background-color: var(--fondo); 
+            color: var(--texto); 
+            margin: 0; 
+            text-align: center; 
+            overflow: hidden; 
+        }
+        
+        #barra-progreso { position: fixed; top: 0; left: 0; height: 8px; background: var(--amor); width: 0%; z-index: 2000; transition: 0.5s; border-radius: 0 5px 5px 0; }
+
+        .heart { position: fixed; top: -10px; color: var(--amor); font-size: 20px; user-select: none; z-index: 1000; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+        section { 
+            height: 100vh; 
+            width: 100vw;
+            display: none; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px; 
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        section.active { display: flex; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--amor); margin: 10px 0; }
+        .card { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2); max-width: 450px; width: 100%; z-index: 10; }
+        
+        .img-recuerdo { width: 70%; max-width: 250px; border-radius: 15px; border: 5px solid var(--fondo); display: block; margin: 15px auto; }
+        
+        .boton { background: var(--amor); color: white; padding: 15px 30px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; margin: 10px; transition: 0.3s; font-family: 'Quicksand'; font-size: 1rem; }
+        .boton:hover { transform: scale(1.05); background: #c9184a; }
+        
+        .contador { font-size: 1.1rem; font-weight: bold; color: var(--amor); background: #fff5f7; padding: 15px; border-radius: 15px; border: 1px solid var(--amor); }
+
+        #carta { display: none; padding: 15px; border: 2px dashed var(--amor); margin-top: 15px; background: #fffafb; border-radius: 15px; font-style: italic; }
+
+        /* Estilo portada con animación de pulso */
+        .portada-cancion { 
+            width: 180px; 
+            height: 180px; 
+            border-radius: 15px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .portada-cancion:hover { transform: scale(1.05); }
+        .tocando { animation: pulse 2s infinite; border: 3px solid var(--amor); }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        audio { width: 100%; margin-top: 15px; }
+
+        .envelope-wrapper { cursor: pointer; position: relative; width: 200px; height: 130px; background: #ff758c; margin: 20px auto; transition: 0.5s; }
+        .envelope-wrapper::before { content: ""; position: absolute; top: 0; z-index: 2; border-top: 65px solid #ff4d6d; border-left: 100px solid transparent; border-right: 100px solid transparent; transform-origin: top; transition: 0.5s; }
+        .envelope-wrapper.open::before { transform: rotateX(180deg); z-index: 0; }
+        .drawing { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 150px; height: 0; background: white; transition: 0.5s; overflow: hidden; display: flex; justify-content: center; align-items: center; border: 1px solid #eee; }
+        .envelope-wrapper.open .drawing { height: 180px; bottom: 50px; }
+        .heart-draw { font-size: 50px; color: var(--amor); animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <div id="barra-progreso"></div>
+
+    <section id="sec-1" class="active">
+        <h1>Hola, Mi amor... ❤️</h1>
+        <div class="card">
+            <p>Este detalle no es nada comparado a mi amor por ti pero te lo regalo por san valentin y espero te guste pero antes de eso tengo una pregunta para ti</p>
+            <button class="boton" onclick="irA(2)">Haz clic aquí ✨</button>
+        </div>
+    </section>
+
+    <section id="sec-2">
+        <div class="card">
+            <h1>¿Quieres ser mi San Valentín? 🌹</h1>
+            <p>Aunque la distancia nos separe, mi amor por ti nunca cambiara, eres y siempre seras el amor de mi vida</p>
+            <div style="height: 120px; position: relative; margin-top: 20px;">
+                <button class="boton" onclick="irA(3)">¡SÍ! ❤️</button>
+                <button id="btnNo" class="boton" style="background: #999; position: absolute;" onmouseover="moverBoton()">No 😢</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-3">
+        <div class="card">
+            <h2>Nuestra historia lleva:</h2>
+            <div id="timer" class="contador">Calculando...</div>
+            <p>Desde el 2 de agosto de 2025.</p>
+            <button class="boton" onclick="irA(4)">¿Por qué te amo?</button>
+        </div>
+    </section>
+
+    <section id="sec-4">
+        <div class="card">
+            <h2 id="titulo-razones">Razones por las que te amo:</h2>
+            <p id="texto-razon" style="font-size: 1.2rem; font-weight: bold; color: var(--amor); min-height: 80px;">Presiona el botón para empezar...</p>
+            <button id="btnRazones" class="boton" onclick="nuevaRazon()">Empezar ❤️</button>
+        </div>
+    </section>
+
+    <section id="sec-5">
+        <div class="card">
+            <h2>Tengo un dibujo para ti...</h2>
+            <p>Toca el sobre para abrirlo</p>
+            <div class="envelope-wrapper" id="envelope" onclick="this.classList.toggle('open')">
+                <div class="drawing">
+                    <div class="heart-draw">❤️</div>
+                </div>
+            </div>
+            <button class="boton" onclick="irA(6)">Continuar ✨</button>
+        </div>
+    </section>
+
+    <section id="sec-6">
+        <div class="card">
+            <img src="https://i.postimg.cc/xCdvwbJL/Whats-App-Image-2026-02-13-at-12-42-55.jpg" alt="Nosotros" class="img-recuerdo">
+            <h3>Nuestro recuerdo especial</h3>
+            <p>Esto me recuerda a el dia que estuvimos la mayor parte del tiempo juntos y ahi me di cuenta de lo feliz que me podia llegar a hacer la compañia de una persona y esa persona eras tu, ojala siempre estes aqui en mi vida, te amo muchisimo </p>
+            <button class="boton" onclick="irA(7)">Tengo un mensaje para ti</button>
+        </div>
+    </section>
+
+    <section id="sec-7">
+        <div class="card">
+            <h2>📜 Un mensaje en la botella</h2>
+            <p>He guardado esto para ti...</p>
+            <button id="btnBotella" class="boton" onclick="abrirCarta()">Abrir mensaje 🍾</button>
+            <div id="carta">
+                "Eres la primera y ultima mujer que voy a amar tanto en mi vida y espero sigamos juntos por muchos años mas ¡Feliz San Valentín Amor de mi Vida!"
+            </div>
+            <button id="btnSiguienteBotella" class="boton" style="display:none; margin-top:10px;" onclick="irA(8)">Siguiente 📸</button>
+        </div>
+    </section>
+
+    <section id="sec-8">
+        <div class="card">
+            <h2>🍿 Ticket para ver una maraton</h2>
+            <div style="text-align: left; padding: 10px; font-size: 0.9rem;">
+                <p>🎬 Toy Story 1: _________ /10</p>
+                <p>🎬 Toy Story 2: _________ /10</p>
+                <p>🎬 Toy Story 3: _________ /10</p>
+                <p>🎬 Toy Story 4: _________ /10</p>
+            </div>
+            <button class="boton" onclick="irA(9)">Siguiente 📸</button>
+        </div>
+    </section>
+
+    <section id="sec-9">
+        <div class="card">
+            <img src="https://i.postimg.cc/J43TG5TV/image.png" alt="Recuerdo" class="img-recuerdo">
+            <h3>Aquí empezó todo</h3>
+            <p style="color: var(--amor); font-weight: bold;">(EL MEJOR DÍA DE MI VIDA)</p>
+            <button class="boton" onclick="irA(10)">Escúchame ✍️</button>
+        </div>
+    </section>
+
+    <section id="sec-10">
+        <div class="card">
+            <h2>Para ti...</h2>
+            <p style="font-size: 0.9rem;">Este audio es unas de las pocas palabras y sentimientos que tengo para decirte. Te amo amor de mi vida.</p>
+            <audio controls>
+                <source src="https://cdn.discordapp.com/attachments/1446952875073998898/1471939305323892970/para_mi_vida.mp4?ex=6990c1cd&is=698f704d&hm=a6a041c67fa21d9168798c9ce7d7d3a65bdade1fc72419fc4e5c5526a60a40bd&" type="audio/mpeg">
+            </audio>
+            <button class="boton" onclick="irA(11)">Nuestra canción 🎵</button>
+        </div>
+    </section>
+
+    <section id="sec-11">
+        <h1>Te amara por toda la vida ❤️</h1>
+        <div class="card">
+            <p style="font-size: 0.8rem; margin-bottom: 10px;">(Toca la foto para escuchar)</p>
+            
+            <img src="https://i.postimg.cc/DzQfND6Q/image.png" 
+                 id="portadaFinal" 
+                 class="portada-cancion" 
+                 onclick="controlarMusica()" 
+                 alt="Canción">
+
+            <audio id="musicaFondo">
+                <source src="https://cdn.discordapp.com/attachments/1446952875073998898/1471940478202150932/Drake_-_Yebbas_Heartbreak_Audio.mp3?ex=6990c2e5&is=698f7165&hm=31a024b8c98937c840c5572b32f204b32d4a3201cb21fccfede3af21143f7034&" type="audio/mpeg">
+            </audio>
+
+            <p style="font-family: 'Dancing Script'; font-size: 1.8rem; margin-top: 15px;">Gracias por ser tú, amor de mi vida.</p>
+            <button class="boton" style="background: #590d22;" onclick="volverAlInicio()">🏠 Volver al inicio</button>
+        </div>
+    </section>
+
+    <script>
+        let seccionActual = 1;
+        const totalSecciones = 11;
+
+        // Función para la música al clickear la imagen
+        function controlarMusica() {
+            const miMusica = document.getElementById("musicaFondo");
+            const portada = document.getElementById("portadaFinal");
+            
+            if (miMusica.paused) {
+                miMusica.play();
+                portada.classList.add("tocando");
+            } else {
+                miMusica.pause();
+                portada.classList.remove("tocando");
+            }
+        }
+
+        function irA(num) {
+            const secciones = document.querySelectorAll('section');
+            secciones.forEach(s => s.classList.remove('active'));
+            document.getElementById('sec-' + num).classList.add('active');
+            seccionActual = num;
+            let progreso = (num / totalSecciones) * 100;
+            document.getElementById("barra-progreso").style.width = progreso + "%";
+        }
+
+        function volverAlInicio() {
+            window.location.href = window.location.href.split('#')[0];
+            location.reload();
+        }
+
+        function moverBoton() {
+            const btn = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        const razones = [
+            "1. Por tu sonrisa que hace feliz todos mis dias.", "2. Por la forma en que te preocupas por mi.",
+            "3. Por tu paciencia y el amor que me das.", "4. Porque eres mi mejor amiga y mi novia.",
+            "5. Por nuestros planes a futuro este 2026.", "6. Por cómo me miras con esos ojitos chinos tan hermosos.",
+            "7. Por ser la persona más valiente que conozco.", "8. Por los pequeños detalles que tienes conmigo.",
+            "9. Porque desde que estoy contigo las horas del reloj se me pasan volando", "10. Simplemente porque eres tú."
+        ];
+        let indice = 0;
+        function nuevaRazon() {
+            if (indice < razones.length) {
+                document.getElementById("texto-razon").innerHTML = razones[indice];
+                indice++;
+                document.getElementById("btnRazones").innerHTML = "Siguiente razón (" + indice + "/10)";
+                if (indice === razones.length) {
+                    document.getElementById("btnRazones").innerHTML = "Continuar sorpresa ✨";
+                    document.getElementById("btnRazones").onclick = () => irA(5);
+                }
+            }
+        }
+
+        function abrirCarta() {
+            document.getElementById("carta").style.display = "block";
+            document.getElementById("btnBotella").style.display = "none";
+            document.getElementById("btnSiguienteBotella").style.display = "inline-block";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function updateTimer() {
+            const startDate = new Date("August 2, 2025 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
